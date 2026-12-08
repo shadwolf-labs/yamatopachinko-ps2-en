@@ -14,7 +14,8 @@ buffers come from the bottom of that area).
 
 Captions: script/moviecaps.json {"OP2MOV": [[start, end, "line 1\\nline 2", {"y": 150, "box": false}], ...]}
 times in seconds (30 frames a second); y = top of the first line in movie pixels (movies are 320 wide, shown
-double size); box = black box behind each line; block (with box) = one box behind all the lines; at = the time
+double size); box = black box behind each line; block (with box) = one box behind all the lines (w = its least
+width); at = the time
 the preview shows.
 Machine-screen clips (script/moviecaps_dymov.json, DY00..DY46): the Dai Yamato overlay's IPU player is hooked too
 (CAP_IPU, apply_dy -> OL_DY.BIN); their letters are bigger and drawn taller (STYLES["lcd"]).
@@ -135,6 +136,9 @@ def layout(text, opts, fnt, size, LINE=LINE):
     if opts.get("block") and boxes:         # one box behind all the lines, as wide as the widest
         x0 = min(b[0] for b in boxes)
         x1 = max(b[0] + b[2] for b in boxes)
+        if x1 - x0 < opts.get("w", 0):     # w: at least this wide (centred), to hide a wide Japanese line
+            x0 = (W - opts["w"]) // 2
+            x1 = x0 + opts["w"]
         boxes = [(x0, boxes[0][1], x1 - x0, boxes[-1][1] + boxes[-1][3] - boxes[0][1])]
         assert boxes[0][3] < 128, "block too tall"
     return boxes, items

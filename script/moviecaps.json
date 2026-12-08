@@ -1,8 +1,10 @@
 {
   "_note": "English captions drawn over the movies' own Japanese words (tools/moviecap.py). [start s, end s, text, options]",
   "OP2MOV": [
-    [0.4, 3.4, "A.D. 3199", {"y": 124}],
-    [5.0, 12.6, "Dai Yamato's thousand-year sleep\nwas for this one day alone.", {"y": 126}],
-    [57.0, 60.6, "Original story: Leiji Matsumoto", {"y": 146, "box": true}]
+    [0.4, 3.9, "A.D. 3199", {"y": 124}],
+    [4.8, 12.9, "Dai Yamato's thousand-year sleep\nwas for this one day alone.", {"y": 126}],
+    [57.0, 60.6, "Original story: Leiji Matsumoto", {"y": 146, "box": true}],
+    [64.3, 70.0, "Dai Yamato", {"y": 4, "box": true, "at": 68}],
+    [65.5, 70.0, "(C) 2002 Leiji Matsumoto / Venture Soft\n(from the \"Great Galaxy\" series)", {"y": 144, "box": true, "block": true, "w": 312, "at": 68}]
   ]
 }
