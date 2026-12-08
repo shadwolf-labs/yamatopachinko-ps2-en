@@ -1,0 +1,290 @@
+[
+ {
+  "arc": "DYLMPIMG.BIN",
+  "pic": 7,
+  "note": "cabinet side rail plate: machine name (Japanese, slanted) + tiny spec line (removed)",
+  "ops": [
+   {
+    "erase": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "match": [],
+    "darker": 140,
+    "grow": 0,
+    "rbox": [
+     95,
+     137,
+     92,
+     17,
+     -60
+    ]
+   },
+   {
+    "text": "Fever Dai Yamato FX",
+    "box": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "size": 7,
+    "color": [
+     20,
+     20,
+     20
+    ],
+    "angle": -60,
+    "rbox": [
+     90,
+     136,
+     104,
+     10,
+     -60
+    ]
+   }
+  ]
+ },
+ {
+  "arc": "DYLMPIMG.BIN",
+  "pic": 84,
+  "note": "cabinet side rail plate: machine name (Japanese, slanted) + tiny spec line (removed)",
+  "ops": [
+   {
+    "erase": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "match": [],
+    "darker": 140,
+    "grow": 0,
+    "rbox": [
+     95,
+     137,
+     92,
+     17,
+     -60
+    ]
+   },
+   {
+    "text": "Fever Dai Yamato JX",
+    "box": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "size": 7,
+    "color": [
+     20,
+     20,
+     20
+    ],
+    "angle": -60,
+    "rbox": [
+     90,
+     136,
+     104,
+     10,
+     -60
+    ]
+   }
+  ]
+ },
+ {
+  "arc": "LBLMPIMG.BIN",
+  "pic": 4,
+  "note": "cabinet side rail plate: machine name (Japanese, slanted) + tiny spec line (removed)",
+  "ops": [
+   {
+    "erase": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "match": [],
+    "darker": 140,
+    "grow": 0,
+    "rbox": [
+     97,
+     140,
+     96,
+     17,
+     -60
+    ]
+   },
+   {
+    "text": "Fever Lucky Bell FX",
+    "box": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "size": 7,
+    "color": [
+     20,
+     20,
+     20
+    ],
+    "angle": -60,
+    "rbox": [
+     90,
+     136,
+     104,
+     10,
+     -60
+    ]
+   }
+  ]
+ },
+ {
+  "arc": "LBLMPIMG.BIN",
+  "pic": 105,
+  "note": "cabinet side rail plate: machine name (Japanese, slanted) + tiny spec line (removed)",
+  "ops": [
+   {
+    "erase": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "match": [],
+    "darker": 140,
+    "grow": 0,
+    "rbox": [
+     97,
+     140,
+     96,
+     17,
+     -60
+    ]
+   },
+   {
+    "text": "Fever Lucky Bell JX",
+    "box": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "size": 7,
+    "color": [
+     20,
+     20,
+     20
+    ],
+    "angle": -60,
+    "rbox": [
+     90,
+     136,
+     104,
+     10,
+     -60
+    ]
+   }
+  ]
+ },
+ {
+  "arc": "LBLMPIMG.BIN",
+  "pic": 106,
+  "note": "cabinet side rail plate: machine name (Japanese, slanted) + tiny spec line (removed)",
+  "ops": [
+   {
+    "erase": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "match": [],
+    "darker": 140,
+    "grow": 0,
+    "rbox": [
+     97,
+     140,
+     96,
+     17,
+     -60
+    ]
+   },
+   {
+    "text": "Fever Lucky Bell MX",
+    "box": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "size": 7,
+    "color": [
+     20,
+     20,
+     20
+    ],
+    "angle": -60,
+    "rbox": [
+     90,
+     136,
+     104,
+     10,
+     -60
+    ]
+   }
+  ]
+ },
+ {
+  "arc": "LBLMPIMG.BIN",
+  "pic": 107,
+  "note": "cabinet side rail plate: machine name (Japanese, slanted) + tiny spec line (removed)",
+  "ops": [
+   {
+    "erase": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "match": [],
+    "darker": 140,
+    "grow": 0,
+    "rbox": [
+     97,
+     140,
+     96,
+     17,
+     -60
+    ]
+   },
+   {
+    "text": "Fever Lucky Bell RX",
+    "box": [
+     50,
+     80,
+     128,
+     190
+    ],
+    "size": 7,
+    "color": [
+     20,
+     20,
+     20
+    ],
+    "angle": -60,
+    "rbox": [
+     90,
+     136,
+     104,
+     10,
+     -60
+    ]
+   }
+  ]
+ }
+]

@@ -1,26 +1,7 @@
 [
-  {"arc": "LBLCDIMG.BIN", "pic": 92, "note": "Lucky Bell screen: speech bubble お願い～っ!",
-   "ops": [
-     {"fill": [16, 26, 111, 52], "index": 61},
-     {"fill": [20, 22, 100, 26], "index": 61},
-     {"fill": [26, 20, 96, 22], "index": 61},
-     {"text": "Pleeease!", "box": [17, 27, 110, 50], "size": 15, "color": [32, 32, 32], "outline": [215, 215, 215]}
-   ]},
-  {"arc": "LBLCDIMG.BIN", "pic": 184, "note": "Lucky Bell screen: まだまだ続くよ!! (it keeps going!)",
-   "ops": [
-     {"fill": [0, 0, 158, 128], "index": 0},
-     {"text": "Keep it", "box": [2, 6, 148, 62], "size": 34, "color": [200, 200, 200], "outline": [200, 200, 200], "ow": 4},
-     {"text": "Keep it", "box": [2, 6, 148, 62], "size": 34, "color": [248, 248, 248], "outline": [21, 21, 21], "ow": 2},
-     {"text": "going!!", "box": [2, 64, 148, 122], "size": 34, "color": [200, 200, 200], "outline": [200, 200, 200], "ow": 4},
-     {"text": "going!!", "box": [2, 64, 148, 122], "size": 34, "color": [248, 248, 248], "outline": [21, 21, 21], "ow": 2}
-   ]},
-  {"arc": "LBLCDIMG.BIN", "pic": 185, "note": "Lucky Bell screen: また!! ガンバってね (again! hang in there)",
-   "ops": [
-     {"fill": [0, 0, 113, 62], "index": 0},
-     {"fill": [0, 62, 165, 112], "index": 0},
-     {"text": "Again!!", "box": [2, 4, 106, 60], "size": 30, "color": [173, 173, 173], "outline": [173, 173, 173], "ow": 4},
-     {"text": "Again!!", "box": [2, 4, 106, 60], "size": 30, "color": [215, 215, 215], "outline": [21, 21, 21], "ow": 2},
-     {"text": "Hang in there!", "box": [2, 64, 163, 110], "size": 24, "color": [173, 173, 173], "outline": [173, 173, 173], "ow": 4},
-     {"text": "Hang in there!", "box": [2, 64, 163, 110], "size": 24, "color": [215, 215, 215], "outline": [21, 21, 21], "ow": 2}
-   ]}
+  {"arc": "LBLCDIMG.BIN", "pic": 92, "note": "Lucky Bell screen: speech bubble お願い～っ!", "ops": [{"fill": [16, 26, 111, 52], "index": 61}, {"fill": [20, 22, 100, 26], "index": 61}, {"fill": [26, 20, 96, 22], "index": 61}, {"text": "Pleeease!", "box": [17, 27, 110, 50], "size": 15, "color": [32, 32, 32], "outline": [215, 215, 215]}]},
+  {"arc": "LBLCDIMG.BIN", "pic": 184, "note": "Lucky Bell screen: まだまだ続くよ!! (it keeps going!)", "ops": [{"fill": [0, 0, 158, 128], "index": 0}, {"text": "Keep it", "box": [2, 6, 148, 62], "size": 34, "color": [200, 200, 200], "outline": [200, 200, 200], "ow": 4}, {"text": "Keep it", "box": [2, 6, 148, 62], "size": 34, "color": [248, 248, 248], "outline": [21, 21, 21], "ow": 2}, {"text": "going!!", "box": [2, 64, 148, 122], "size": 34, "color": [200, 200, 200], "outline": [200, 200, 200], "ow": 4}, {"text": "going!!", "box": [2, 64, 148, 122], "size": 34, "color": [248, 248, 248], "outline": [21, 21, 21], "ow": 2}]},
+  {"arc": "LBLCDIMG.BIN", "pic": 185, "note": "Lucky Bell screen: また!! ガンバってね (again! hang in there)", "ops": [{"fill": [0, 0, 113, 62], "index": 0}, {"fill": [0, 62, 165, 112], "index": 0}, {"text": "Again!!", "box": [2, 4, 106, 60], "size": 30, "color": [173, 173, 173], "outline": [173, 173, 173], "ow": 4}, {"text": "Again!!", "box": [2, 4, 106, 60], "size": 30, "color": [215, 215, 215], "outline": [21, 21, 21], "ow": 2}, {"text": "Hang in there!", "box": [2, 64, 163, 110], "size": 24, "color": [173, 173, 173], "outline": [173, 173, 173], "ow": 4}, {"text": "Hang in there!", "box": [2, 64, 163, 110], "size": 24, "color": [215, 215, 215], "outline": [21, 21, 21], "ow": 2}]},
+  {"arc": "LBLCDIMG.BIN", "pic": 195, "note": "Lucky Bell screen: ribbon 停電復旧中 (power restored)", "ops": [{"erase": [33, 19, 143, 53], "match": [[0, 0, 0], [100, 100, 100]], "tol": 52, "grow": 1}, {"text": "Power Restored", "box": [32, 20, 144, 50], "size": 17, "color": [12, 12, 12], "outline": [112, 112, 112]}]},
+  {"arc": "LBLCDIMG.BIN", "pic": 36, "note": "Lucky Bell logo: ribbon Fラッキーベル under the English logo", "ops": [{"erase": [114, 180, 206, 204], "match": [[0, 0, 0], [100, 100, 100]], "tol": 40, "grow": 1}, {"text": "F Lucky Bell", "box": [116, 182, 204, 202], "size": 15, "color": [12, 12, 12], "outline": [112, 112, 112]}]}
 ]

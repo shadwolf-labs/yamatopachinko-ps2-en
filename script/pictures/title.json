@@ -1,8 +1,11 @@
 [
-  {"arc": "IMAGE.BIN", "pic": 2, "note": "Title screen: subtitle 公式パチンコシミュレーション + translation credit",
+  {"arc": "IMAGE.BIN", "pic": 2, "note": "Title screen: subtitle 公式パチンコシミュレーション + translation credit + copyright lines",
    "ops": [
      {"erase": [205, 186, 432, 208], "match": [[40, 40, 40]], "tol": 150, "grow": 1},
      {"text": "Official Pachinko Simulation", "box": [207, 188, 430, 206], "size": 15, "color": [30, 30, 30], "outline": [255, 255, 255]},
-     {"text": "Translation by shadwolf-labs", "box": [200, 382, 440, 396], "size": 12, "color": [140, 60, 10]}
+     {"text": "Translation by shadwolf-labs", "box": [200, 382, 440, 396], "size": 12, "color": [140, 60, 10]},
+     {"erase": [150, 400, 510, 433], "match": [[253, 254, 255], [29, 79, 139]], "tol": 90, "grow": 1},
+     {"text": "©2003 International Card System / SANKYO", "box": [150, 401, 510, 415], "size": 12, "color": [253, 254, 255], "outline": [29, 79, 139]},
+     {"text": "©2003 Leiji Matsumoto / Venture Soft (\"Great Galaxy\" series) ", "box": [100, 417, 560, 433], "size": 12, "color": [253, 254, 255], "outline": [29, 79, 139]}
    ]}
 ]

@@ -8,8 +8,11 @@ OPs (coordinates in the picture, x0,y0,x1,y1 with x1/y1 exclusive):
   {"erase": [x0,y0,x1,y1], "match": [[r,g,b], ...], "tol": 60, "grow": 1}   remove old letters by
         refilling them (and grow px around them) from the colours around (for gradients and pictures)
   {"text": "English", "box": [x0,y0,x1,y1], "size": 16, "color": [r,g,b], "outline": [r,g,b], "ow": 1,
-   "align": "center"|"left"|"right", "font": "bold"|"mono", "squeeze": true}
+   "align": "center"|"left"|"right", "font": "bold"|"mono", "squeeze": true, "angle": degrees}
         squeeze: narrow the text to the box width when it is wider (never wider than drawn)
+        angle: text turned counter-clockwise by that many degrees, centred in the box (no squeeze)
+  "darker": N on erase: also every pixel whose mean of r, g, b is below N; "neutral": N keeps only greys among them
+  "rbox": [cx, cy, length, width, angle] on erase / text: only pixels inside that turned rectangle change
         smooth (default true): soft edges blended into what is behind (nearest palette colours); false = hard
         Nothing is ever drawn outside the box.
 Colours are matched to the picture's own 256-colour palette (nearest colour; alpha from that entry).
@@ -88,6 +91,18 @@ class Picture:
                 i = int(self.px[y0, max(0, x0 - 1)])
             self.px[y0:y1, x0:x1] = i
 
+    def rmask(self, op, x0, y0, x1, y1):
+        """True where (x, y) of the box lies in op["rbox"] = [cx, cy, length, width, angle] (a turned rectangle;
+        angle in degrees counter-clockwise), or everywhere without rbox."""
+        ys, xs = np.mgrid[y0:y1, x0:x1]
+        if "rbox" not in op:
+            return np.ones(xs.shape, bool)
+        cx, cy, ln, wd, ang = op["rbox"]
+        a = np.radians(ang)
+        u = (xs + 0.5 - cx) * np.cos(a) - (ys + 0.5 - cy) * np.sin(a)
+        v = (xs + 0.5 - cx) * np.sin(a) + (ys + 0.5 - cy) * np.cos(a)
+        return (np.abs(u) <= ln / 2) & (np.abs(v) <= wd / 2)
+
     def erase(self, op):
         """Remove old letters: pixels within tol of `match` (and `grow` px around them) in the box are
         refilled from the surrounding colours (repeated averaging), then matched to the palette."""
@@ -96,10 +111,15 @@ class Picture:
         m = np.zeros(rgb.shape[:2], bool)
         for c in op.get("match", [[0, 0, 0]]):
             m |= np.abs(rgb - np.array(c)).max(2) <= op.get("tol", 60)
+        if "darker" in op:           # also every pixel darker (mean of r, g, b) than this
+            m |= rgb.mean(2) < op["darker"]
+        if "neutral" in op:          # only greys: max - min of r, g, b at most this
+            m &= (rgb.max(2) - rgb.min(2)) <= op["neutral"]
+        m &= self.rmask(op, x0, y0, x1, y1)
         for _ in range(op.get("grow", 1)):
             g = m.copy()
             g[1:] |= m[:-1]; g[:-1] |= m[1:]; g[:, 1:] |= m[:, :-1]; g[:, :-1] |= m[:, 1:]
-            m = g
+            m = g & self.rmask(op, x0, y0, x1, y1)
         known = ~m
         for _ in range(200):
             if known.all():
@@ -130,9 +150,17 @@ class Picture:
         if ow:
             ImageDraw.Draw(bigo).text(((ow - l) * scale, (ow - t) * scale), op["text"], font=fbig, fill=255,
                                       stroke_width=ow * scale, stroke_fill=255)
-        w = tw if not (op.get("squeeze", True) and tw > bw) else bw
+        w = tw if not (op.get("squeeze", True) and tw > bw and "angle" not in op) else bw
         cov = np.array(big.resize((w, th), Image.LANCZOS)).astype(float) / 255
         ocov = np.array(bigo.resize((w, th), Image.LANCZOS)).astype(float) / 255 if ow else None
+        if "angle" in op:          # turned (degrees, counter-clockwise) and centred in the box
+            def turn(c):
+                im = Image.fromarray(np.round(c * 255).astype(np.uint8), "L")
+                return np.array(im.rotate(op["angle"], resample=Image.BICUBIC, expand=True)).astype(float) / 255
+            cov = turn(cov)
+            ocov = turn(ocov) if ow else None
+            th, w = cov.shape
+            op = dict(op, align="center")
         al = op.get("align", "center")
         ox = x0 if al == "left" else x1 - w if al == "right" else x0 + (bw - w) // 2
         oy = y0 + (bh - th) // 2
@@ -141,12 +169,13 @@ class Picture:
         layers = [(ocov, np.array(op["outline"], float))] if ow else []
         layers.append((cov, fg))
         cache = {}
+        inside = self.rmask(op, x0, y0, x1, y1)
         for c, col in layers:
             ys, xs = np.nonzero(c > (0.2 if smooth else 0.43))
             for y, x in zip(ys, xs):
                 X, Y = x + ox, y + oy
-                if not (x0 <= X < x1 and y0 <= Y < y1 and 0 <= X < self.w and 0 <= Y < self.h):
-                    continue          # never outside the box
+                if not (x0 <= X < x1 and y0 <= Y < y1 and 0 <= X < self.w and 0 <= Y < self.h) or not inside[Y - y0, X - x0]:
+                    continue          # never outside the box (nor its rbox)
                 a = 1.0 if (not smooth or c[y, x] > 0.8) else c[y, x]
                 rgb = a * col + (1 - a) * self.palrgb[self.px[Y, X]]
                 key = tuple(np.round(rgb).astype(int))

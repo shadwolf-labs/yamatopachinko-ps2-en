@@ -1,0 +1,4 @@
+[
+  {"arc": "IMAGE.BIN", "pic": 92, "note": "Parlour close-up: shop sign 御晴度 (Ohareido)", "ops": [{"erase": [92, 100, 158, 137], "match": [], "darker": 150, "neutral": 22, "grow": 1}, {"text": "Ohareido", "box": [97, 112, 154, 132], "size": 16, "color": [45, 45, 40]}]},
+  {"arc": "IMAGE.BIN", "pic": 88, "note": "Town map: shop sign 御晴度 (Ohareido) on the parlour", "ops": [{"erase": [300, 131, 360, 158], "match": [], "darker": 44, "neutral": 20, "grow": 1}, {"text": "Ohareido", "box": [305, 137, 358, 151], "size": 12, "color": [12, 12, 12]}]}
+]

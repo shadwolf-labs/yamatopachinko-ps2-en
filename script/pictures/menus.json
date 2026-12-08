@@ -24488,5 +24488,53 @@
     "smooth": false
    }
   ]
+ },
+ {
+  "arc": "IMAGE.BIN",
+  "pic": 116,
+  "note": "You Win / You Lose button bar: ◎ 進む",
+  "ops": [
+   {
+    "fill": [
+     288,
+     112,
+     352,
+     143
+    ],
+    "index": 37
+   },
+   {
+    "text": "Next",
+    "box": [
+     290,
+     116,
+     350,
+     140
+    ],
+    "size": 19,
+    "color": [
+     91,
+     62,
+     101
+    ],
+    "align": "left"
+   },
+   {
+    "text": "Next",
+    "box": [
+     289,
+     115,
+     349,
+     139
+    ],
+    "size": 19,
+    "color": [
+     178,
+     184,
+     189
+    ],
+    "align": "left"
+   }
+  ]
  }
 ]
