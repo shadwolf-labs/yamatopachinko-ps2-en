@@ -187,3 +187,7 @@ shows them squashed to ~0.65 height; the decode buffer holds 16x16 blocks row by
   picture with our edit; the rest from PCSX2 captures).
 - Personal paths (the Windows user folder) removed from tracked files; GitHub gets one fresh commit on branch
   main (no older history, which still has those paths); local master keeps the full history (decision 19).
+- **Published**: github.com/shadwolf-labs/yamatopachinko-ps2-en, branch main (default; one commit e69029f), release
+  v1.0 with Dai.Yamato.Fever.7.English.v1.0.xdelta (MD5 1344b226ad7847f961b5327e1f98efa7) + README.txt; downloaded
+  back: identical, and it rebuilds the translated disc. Work continues on local branch main (master = old history).
+- Next: Dai Yamato machine voice subtitles (v1.1?); the user's review of names/wordings.
