@@ -6,7 +6,7 @@ SLPS-20265) for the Sony PlayStation 2, by **shadwolf-labs**. A pachinko simulat
 Yamato* machines (Leiji Matsumoto's "Great Galaxy" Yamato) and the *CR Fever Lucky Bell* series: free play,
 study modes, and a Ranking mode where you challenge rival players in pachinko parlors.
 
-**Current version: 1.0** (7 December 2026). Download it from [Releases](../../releases/latest).
+**Current version: 1.1** (7 December 2026). Download it from [Releases](../../releases/latest).
 
 ## Screenshots
 
@@ -25,6 +25,9 @@ study modes, and a Ranking mode where you challenge rival players in pachinko pa
 - The machines' own screens: the Dai Yamato narration and jitan / kakuhen cards, the Lucky Bell speech bubbles
 - English captions on the Dai Yamato movie and the ending credits, and on the Dai Yamato machine's screen
   videos: the opening narration, the story prologue and the twelve crew introductions
+- The Dai Yamato machine's voice lines during play, subtitled at the bottom of the screen
+- Every other bit of Japanese on screen: the copyright lines, the machines' side plates, the parlor's sign, the
+  Dai Yamato logo at the end of its movie
 - "Translation by shadwolf-labs" on the title screen
 
 The rivals' recorded voices say the lines shown in their speech windows, which are now in English.
@@ -36,7 +39,7 @@ The patch applies to the Redump image of the game (a CD image, `.bin` + `.cue`):
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Fever 7 - Sankyo Koushiki Pachinko Simulation (Japan).bin` | `Dai.Yamato.Fever.7.English.v1.0.xdelta` |
+| `Fever 7 - Sankyo Koushiki Pachinko Simulation (Japan).bin` | `Dai.Yamato.Fever.7.English.v1.1.xdelta` |
 
 Apply it to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta
 patcher, and keep the `.cue` (if you rename the `.bin`, change the file name inside the `.cue` too). The patch
@@ -55,9 +58,8 @@ PCSX2. Every changed sector carries its correct error-correction data, so the im
 
 ## Known limitations
 
-- The short voice lines the Dai Yamato machine calls out during play are not subtitled.
-- Some Japanese is left on purpose: the 大ヤマト logo, copyright lines, and the Japanese text burned into the
-  movies and machine-screen videos (the English is shown with it).
+- The Japanese burned into the movies and machine-screen videos stays in the picture; the English is shown
+  over it or next to it. The hiragana / katakana grids of the name entry stay: they are the letters you type.
 - Crew and place names on the Dai Yamato screens are read from the Japanese katakana.
 
 Reports are welcome in [Issues](../../issues).
@@ -67,7 +69,7 @@ Reports are welcome in [Issues](../../issues).
 The tools in [`tools/`](tools/) rebuild the translation from your own copy of the game (Python 3, Pillow,
 numpy). No game data is included in this repository. Put the Redump `.bin` + `.cue` in the project folder
 under the name given in [`tools/game.py`](tools/game.py), extract the disc files to `work/disc`
-(`python tools/ps2/disc_extract.py IMAGE.bin work/disc`), then `python -X utf8 tools/release.py v1.0`
+(`python tools/ps2/disc_extract.py IMAGE.bin work/disc`), then `python -X utf8 tools/release.py v1.1`
 builds the translated disc and makes the patch in `work/release/`. [`NOTES.md`](NOTES.md) lists this game's
 formats and addresses.
 
@@ -80,4 +82,6 @@ an unofficial fan project, not affiliated with the rights holders. Please own th
 
 ## Version history
 
+- **1.1** (2026-12-07): Dai Yamato voice subtitles; the last Japanese on screen translated (copyright
+  lines, cabinet side plates, parlor sign, movie logo, a few small labels).
 - **1.0** (2026-12-07): first release.

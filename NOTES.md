@@ -84,8 +84,20 @@ of games 1-3's formats applies; their PS2 tools (tools/ps2, capture, run.py) and
 - Hook 3: $1AD356C in OL_DY.BIN (IPU_IpuPlay's `jal $100E68` after the decode) -> CAP_IPU (tools/moviecap.py
   apply_dy). Checked in PCSX2 2026-12-07: captures/m17 (idle demo), m18 (clips forced with poke 274a2c:NN).
 
-## Dai Yamato machine voices (not subtitled yet)
-- SOUND_DY.BIN clips include speech (see work/asr/dy). Played from the DY overlay: DY_PLAY_SOUND $1ADB270,
+## Dai Yamato machine voices (subtitled in 1.1, script/voices_dy.json)
+- DY_PLAY_SOUND(n) (n < 50 plays, n >= 50 stops channel n - 50) -> LbSound_Play(chtab[n], n) -> aqVoicePlay2(voice
+  n + 13): DyVoiceInfo entry n + 13, whose third word - 13 = the clip's place in SOUND_DY.BIN. So n is NOT the
+  clip's name number: e.g. n 29 = DY_36 (戦闘体制に入れ!). Table: DY_SOUNDS in tools/moviecap.py.
+- Speech clips (Whisper + spectrograms): DY_22 もらったぜ!, DY_34 リーチです, DY_35 行くわよ!, DY_36 戦闘体制に入れ!,
+  DY_37 私に勝てるかな?, DY_38 勝負!, DY_43-46 countdown (3) 2 1 ゼロ!, DY_16_m 大ヤマト砲、発射! (start),
+  DY_40_m 大ヤマト砲、発射! (~4.6 s in; maybe 行くぜ! at the start, too unclear). DY_39_m is a song. Others: effects/music.
+- Our hooks: OL_DY.BIN $1ADB270 -> j VSND (remembers the line, also counts every call + last n at VLAST: handy
+  with run.py watch); main loop $125EDC jal CfUpdate -> VTICK (counts the line's frames); CAP_IPU draws the line
+  (caption list key 0x50000000|n) into each decoded machine-screen frame. Checked in PCSX2 2026-12-07 (m23:
+  forced line, m25: every sound of 45 spins logged).
+- The game font can't be used during play: its texture is at graphics address 0 (CfTex TBP 0, PSMT4 384x704,
+  CLUT $29FC), which the play screen draws over (text comes out as white bars).
+- Old notes: Played from the DY overlay: DY_PLAY_SOUND $1ADB270,
   Dy_set_sound $1AD4870, Dy__taskcall_set_sound $1AD4820; tables DyVoiceInfo $185330, DySoundTbl $186340;
   library side aqVoicePlay2 / aqSound_KeyOn $12BB10. Text drawing: CfDrawString $178290 (game font).
 - Game font btCfFontData $1F4180: two 384x704 4-bit pages, stored swizzled (PSMT4); ASCII at 12x24 cells,
