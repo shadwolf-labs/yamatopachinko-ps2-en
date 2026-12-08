@@ -1,0 +1,8 @@
+[
+  {"arc": "IMAGE.BIN", "pic": 2, "note": "Title screen: subtitle 公式パチンコシミュレーション + translation credit",
+   "ops": [
+     {"erase": [205, 186, 432, 208], "match": [[40, 40, 40]], "tol": 150, "grow": 1},
+     {"text": "Official Pachinko Simulation", "box": [207, 188, 430, 206], "size": 15, "color": [30, 30, 30], "outline": [255, 255, 255]},
+     {"text": "Translation by shadwolf-labs", "box": [200, 382, 440, 396], "size": 12, "color": [140, 60, 10]}
+   ]}
+]

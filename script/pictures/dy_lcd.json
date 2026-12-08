@@ -1,0 +1,39 @@
+[
+  {"arc": "DYLCDIMG.BIN", "pic": 90, "note": "Dai Yamato screen narration: 大ヤマト千年の眠りは / ただこれ一日が為なり / 西暦3199年",
+   "ops": [
+     {"fill": [0, 0, 256, 88], "index": 59},
+     {"text": "Dai Yamato's thousand-year sleep", "box": [2, 4, 254, 40], "size": 21, "color": [240, 240, 240], "outline": [130, 130, 130], "align": "left"},
+     {"text": "was for this one day alone.", "box": [30, 48, 254, 84], "size": 21, "color": [240, 240, 240], "outline": [130, 130, 130], "align": "left"},
+     {"fill": [0, 88, 138, 128], "index": 59},
+     {"text": "A.D. 3199", "box": [2, 92, 136, 124], "size": 21, "color": [240, 240, 240], "outline": [130, 130, 130], "align": "left"}
+   ]},
+  {"arc": "DYLCDIMG.BIN", "pic": 104, "note": "時短突入 / 大当たり終了",
+   "ops": [
+     {"fill": [0, 0, 256, 72], "index": 0},
+     {"text": "JITAN MODE", "box": [2, 4, 254, 70], "size": 46, "color": [235, 235, 235], "outline": [90, 90, 90], "ow": 2},
+     {"fill": [0, 72, 160, 104], "index": 0},
+     {"text": "Jackpot Over", "box": [2, 74, 158, 102], "size": 22, "color": [235, 235, 235], "outline": [90, 90, 90], "align": "left"}
+   ]},
+  {"arc": "DYLCDIMG.BIN", "pic": 105, "note": "時短突入 / 停電復旧中",
+   "ops": [
+     {"fill": [0, 0, 256, 72], "index": 0},
+     {"text": "JITAN MODE", "box": [2, 4, 254, 70], "size": 46, "color": [235, 235, 235], "outline": [90, 90, 90], "ow": 2},
+     {"fill": [0, 72, 200, 120], "index": 0},
+     {"text": "Power Restored", "box": [2, 76, 198, 116], "size": 26, "color": [235, 235, 235], "outline": [90, 90, 90], "align": "left"}
+   ]},
+  {"arc": "DYLCDIMG.BIN", "pic": 106, "note": "確率変動 / 完 (two styles)",
+   "ops": [
+     {"fill": [0, 0, 256, 72], "index": 0},
+     {"text": "KAKUHEN!", "box": [2, 4, 254, 70], "size": 48, "color": [235, 235, 235], "outline": [90, 90, 90], "ow": 2},
+     {"fill": [0, 72, 192, 176], "index": 0},
+     {"text": "END", "box": [2, 76, 94, 172], "size": 40, "color": [235, 235, 235], "outline": [90, 90, 90], "ow": 2},
+     {"text": "END", "box": [98, 76, 190, 172], "size": 40, "color": [255, 255, 255], "outline": [140, 140, 140], "ow": 2}
+   ]},
+  {"arc": "DYLCDIMG.BIN", "pic": 107, "note": "確率変動 / 確変突入回時短",
+   "ops": [
+     {"fill": [0, 0, 256, 72], "index": 0},
+     {"text": "KAKUHEN!", "box": [2, 4, 254, 70], "size": 48, "color": [235, 235, 235], "outline": [90, 90, 90], "ow": 2},
+     {"fill": [0, 72, 240, 112], "index": 0},
+     {"text": "Kakuhen-Round Jitan", "box": [2, 76, 238, 108], "size": 24, "color": [235, 235, 235], "outline": [90, 90, 90], "align": "left"}
+   ]}
+]

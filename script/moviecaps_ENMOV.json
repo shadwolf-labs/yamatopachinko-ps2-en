@@ -1,0 +1,17 @@
+{
+  "_note": "English captions for the staff credits in the ending movie ENMOV (tools/moviecap.py). [start s, end s, text, options]. Placed low, over the parade, so the Japanese credit text stays visible.",
+  "ENMOV": [
+    [5.4, 11.6, "Cast\nDaisuke Hirakawa, Yoshikazu Nagano,\nHaruka Nagami, Yoshiro Matsumoto,\nHonoka Kokorogi, Miyuki Kuwashima,\nKeiko Mizutani, Takashi Demura, Umi Tenjin", {"y": 140, "box": true}],
+    [12.4, 18.6, "Producer: Hisao Aoki\nDirectors: Takashi Akai, Hiroaki Kajiwara,\nTakashi Muraoka, Masanori Mori, Eri Kaneda", {"y": 168, "box": true}],
+    [19.4, 25.6, "Game Production: ISCO Co., Ltd.\nDevelopment Managers: Hiroaki Iwano,\nAkinori Tomonaga, Takaaki Yamashita,\nKatsuya Goto", {"y": 154, "box": true}],
+    [26.4, 32.6, "Main Program: Akira Miki\nLCD Program:\nMakoto Ichinoseki, Ryuta Murakami\n2D Program: Aki Uno", {"y": 154, "box": true}],
+    [33.4, 39.6, "3D Graphics: Tadashi Abe, Ryuji Nakatani,\nKoichi Shige\n2D Graphics: Koji Akagi\nLCD Movie Editing: Naofumi Asahi", {"y": 154, "box": true}],
+    [40.4, 46.6, "Character Design & Production:\nHisashi Nanami\nBackground Design & Character Production:\nMihoko Hanazawa", {"y": 154, "box": true}],
+    [47.4, 53.6, "Production Assistance: Shigeki Ban,\nHiroyuki Fujiwara (Opera House Co., Ltd.),\nJun Kuriyama (Dynamite Ltd.),\nEiji Koyama (Winds Co., Ltd.),\nYoshio Yamamoto, Yu Nakaigami, Masato Iwaki", {"y": 140, "box": true}],
+    [54.4, 60.6, "OP/END Movie Production: Image Lab Ltd.\nTakeo Otsuka, Satoshi Ikeda, Kenji Takehara", {"y": 182, "box": true}],
+    [61.4, 67.6, "Sound Production: Gimmick Works Ltd.\nSound Director: Takahide Machiya\nSound Composer: Takahiro Sato", {"y": 168, "box": true}],
+    [68.4, 74.6, "Debugging: DIGITAL HEARTS Ltd.\nPackage Design: T.C. Co., Ltd.\nTomoko Imai, Takaaki Kaneda", {"y": 168, "box": true}],
+    [75.4, 81.6, "SP Production: White Up Ltd.,\nTakafumi Iwanami\nSpecial Thanks: Isamu Ishida,\nALL STAFF OF ICS", {"y": 154, "box": true}],
+    [82.4, 88.6, "Executive Producer\nToshimitsu Otsuka", {"y": 100, "box": true}]
+  ]
+}

@@ -1,0 +1,28 @@
+{"_note": "Dai Yamato machine-screen clips (DYMOV.BIN): DYnn = clip nn (work/dymov/nn_f.ipu). Times in seconds at 30 frames a second ([start, end)); y = top line in clip pixels (320x240; the machine shows the clip squashed to ~0.65 of its height, our letters are drawn taller to match). Japanese text burned into the clips is left; our captions sit beside it, with a black box where they cross the picture. Character cards: name as written (Japanese order), post, home and age; readings unconfirmed (docs/progress.md).",
+ "_28": "idle demo: narration (same words as OP2MOV), then 原作 松本零士 (copyright line and logo left as they are)",
+ "DY28": [
+   [1.2, 4.0, "A.D. 3199", {"y": 148, "box": true}],
+   [5.2, 8.8, "Dai Yamato's thousand-year sleep", {"y": 160, "box": true}],
+   [8.8, 13.0, "Dai Yamato's thousand-year sleep\nwas for this one day alone.", {"y": 160, "box": true}],
+   [57.9, 59.9, "Original story: Leiji Matsumoto", {"y": 160, "box": true}]
+ ],
+ "_45": "story prologue, three paragraphs scrolling up through the picture",
+ "DY45": [
+   [1.3, 7.5, "A.D. 3199. Under the crushing\nonslaught of the Metanoids'\nseven fleets, the galaxy had been\ndriven to the brink of destruction.", {"y": 4, "box": true, "block": true, "at": 3.3}],
+   [7.5, 12.5, "The battered Galactic Alliance\nhad six fleets left. Mocked as\na \"scrap heap\", Dai Yamato is let\ninto the war as the seventh fleet.", {"y": 4, "box": true, "block": true, "at": 9.3}],
+   [12.5, 17.7, "7 vs. 7: the final battle\nfor survival begins.", {"y": 4, "box": true, "block": true, "at": 14.3}]
+ ],
+ "_cards": "character cards: the text appears at frame ~66 (clip 31: ~397) and stays to the end",
+ "DY31": [[13.2, 15.1, "Oki Shinma\nStrike Squadron Combat Chief\nHome: Madibottom   Age: 17", {"y": 154, "box": true, "block": true}]],
+ "DY32": [[2.2, 4.0, "Hongo Yuki\nScience Group, Survey Chief\nHome: Metronation   Age: 18", {"y": 154, "box": true, "block": true}]],
+ "DY33": [[2.2, 4.0, "Daichi Hiroshi\nNavigation Group, Chief Navigator\nHome: Gamma Dome   Age: 18", {"y": 154, "box": true, "block": true}]],
+ "DY34": [[2.2, 4.0, "Iga Toshizo\nScience Group, Watch Chief\nHome: Karelnoid   Age: 21", {"y": 154, "box": true, "block": true}]],
+ "DY36": [[2.2, 4.0, "Haguro Yo\nPhantom Pilot\nHome: Blue Earth   Age: 2000", {"y": 154, "box": true, "block": true}]],
+ "DY37": [[2.2, 4.0, "Tanegashima\nMedical Group\nHome: Paradiso   Age: 56", {"y": 154, "box": true, "block": true}]],
+ "DY38": [[2.2, 4.0, "Tim\nHome: Timriser Quarter   Age: ???", {"y": 58, "box": true, "block": true}]],
+ "DY39": [[2.2, 4.0, "Moore L. Proster\nVice Captain\nHome: Paradiso   Age: 44", {"y": 154, "box": true, "block": true}]],
+ "DY41": [[2.2, 4.0, "Denzel Spear\nCaptain's Aide\nHome: Madibottom   Age: 50", {"y": 154, "box": true, "block": true}]],
+ "DY42": [[2.2, 4.0, "Shirayuki\nScience Group, Theory Analyst\nHome: Karelnoid   Age: 18", {"y": 154, "box": true, "block": true}]],
+ "DY43": [[2.2, 4.0, "Ozma Soji\nCaptain\nHome: Dejimar   Age: 56", {"y": 154, "box": true, "block": true}]],
+ "DY44": [[2.2, 4.0, "Ganon Gailer\nHome: Unknown   Age: 1000", {"y": 170, "box": true, "block": true}]]
+}

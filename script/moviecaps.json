@@ -1,0 +1,8 @@
+{
+  "_note": "English captions drawn over the movies' own Japanese words (tools/moviecap.py). [start s, end s, text, options]",
+  "OP2MOV": [
+    [0.4, 3.4, "A.D. 3199", {"y": 124}],
+    [5.0, 12.6, "Dai Yamato's thousand-year sleep\nwas for this one day alone.", {"y": 126}],
+    [57.0, 60.6, "Original story: Leiji Matsumoto", {"y": 146, "box": true}]
+  ]
+}
