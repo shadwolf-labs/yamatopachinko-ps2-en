@@ -63,7 +63,8 @@ says how to reverse it.
    line is wiped), the parlour sign 御晴度 -> "Ohareido" (signs.json), Lucky Bell ribbons, the You Win/Lose "Next",
    the reel-symbol tiles 通/確 -> N / K (normal / kakuhen symbol). Kept: the hiragana/katakana name-entry grids
    (they are the letters the player types). Reverse: the files named, git history.
-21. **Dai Yamato machine voices subtitled with the game's own font** (script/voices_dy.json): DY_PLAY_SOUND hooked
-   in OL_DY.BIN, the line queued for the game's CfUpdate each frame (white with a black copy 2 px off for
-   contrast), centred low on the play screen. The play screen loads that font itself (PlayMaster calls
-   CfSetup). Reverse: delete script/voices_dy.json (no hooks are then made).
+21. **Dai Yamato machine voices subtitled on the machine's own screen** (script/voices_dy.json), in the same
+   lettering as its video captions, low on the screen in a black box, while the line is spoken (2-3 s). The game's
+   own font was tried first (bottom of the play screen) but its texture is overwritten during play. Only clips
+   that clearly hold speech are subtitled; DY_43 "Three..." is inferred from the countdown; DY_40_m's opening
+   shout is too unclear and is left out. Reverse: delete script/voices_dy.json (no hooks are then made).
