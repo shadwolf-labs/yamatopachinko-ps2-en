@@ -56,3 +56,14 @@ says how to reverse it.
 19. **Published as a single fresh commit** on branch `main` (orphan branch: the older commits contain the
    Windows user-folder path in a few helper scripts and briefs, now made relative). Local `master` keeps the full
    history; later releases are committed on `main`. Reverse: push master instead (would publish those paths).
+20. **1.1: no Japanese left on screen** (user, 2026-12-07: "There should be no untranslated japanese left"). This
+   reverses the "left as they are" part of 9 and 15: the title-screen copyright lines (IMAGE #002), the Dai Yamato
+   movie's end logo and copyright line (captions, "(C)" because the caption font is ASCII only), the cabinet
+   side-rail plates (script/pictures/cabinets.json, names turned to the plate's slant; the unreadable 3 px spec
+   line is wiped), the parlour sign 御晴度 -> "Ohareido" (signs.json), Lucky Bell ribbons, the You Win/Lose "Next",
+   the reel-symbol tiles 通/確 -> N / K (normal / kakuhen symbol). Kept: the hiragana/katakana name-entry grids
+   (they are the letters the player types). Reverse: the files named, git history.
+21. **Dai Yamato machine voices subtitled with the game's own font** (script/voices_dy.json): DY_PLAY_SOUND hooked
+   in OL_DY.BIN, the line queued for the game's CfUpdate each frame (white with a black copy 2 px off for
+   contrast), centred low on the play screen. The play screen loads that font itself (PlayMaster calls
+   CfSetup). Reverse: delete script/voices_dy.json (no hooks are then made).

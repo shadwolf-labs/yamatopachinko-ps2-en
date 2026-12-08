@@ -60,6 +60,17 @@ DY_EXT = {"DY_CLIP": 0x274A30,     # DyMoviePrev: the clip playing
           "DY_FRAME": 0x1F58F54,   # IPU_IpuPlay's frame counter (0 at the clip's start)
           "DY_BUF": 0x275300,      # IPUcscBuff: RGB32 16x16 macroblocks, row by row (raster order)
           "DY_AFTER": 0x100E68}
+# Dai Yamato machine voice subtitles (script/voices_dy.json): DY_PLAY_SOUND (n = the SOUND_DY clip DY_nn) is
+# hooked at its entry in OL_DY.BIN (VSND remembers the line), and the main loop's `jal CfUpdate` (VDRAW queues
+# the line with the game's own font, a black copy 2 px lower right first, then lets CfUpdate draw everything).
+VOICES = os.path.join(ROOT, "script", "voices_dy.json")
+VFPS = 60                    # main-loop frames a second
+SND_HOOK = 0x1ADB270         # DY_PLAY_SOUND: addiu sp, sp, -0x30 / sd ra, 0x20(sp)
+SND_WORDS = (0x27BDFFD0, 0xFFBF0020)
+CFU_HOOK = 0x125EDC          # jal CfUpdate in the main loop
+V_EXT = {"SND_BACK": 0x1ADB278, "CfUpdate": 0x178490, "CfSetColor": 0x1780E0, "CfSetSpace": 0x178140,
+         "CfDrawString": 0x178290, "CF_RGB": 0x1AD18B0, "CF_SPACE": 0x1AD18D0, "CF_IDX": 0x2751B4,
+         "CF_BUF": 0x1ACD850}
 DYMOV = os.path.join(ROOT, "work", "dymov")   # NN_f.ipu: the clips as plain .ipu files (previews only)
 
 
@@ -348,16 +359,160 @@ done:
     addiu sp, sp, 80
 CUR:
     .word 0, 0
+
+VSND:
+    sltiu t0, a0, 50
+    beq t0, zero, vs_go
+    sll t1, a0, 4
+    la t2, VTAB
+    addu t1, t1, t2
+    lw t3, 0(t1)
+    beq t3, zero, vs_go
+    nop
+    la t2, VCUR
+    sw t3, 0(t2)
+    lw t4, 4(t1)
+    sw t4, 4(t2)
+    lw t4, 8(t1)
+    sw t4, 8(t2)
+    lw t4, 12(t1)
+    sw t4, 12(t2)
+vs_go:
+    addiu sp, sp, -0x30
+    j SND_BACK
+    sd ra, 0x20(sp)
+
+VDRAW:
+    addiu sp, sp, -96
+    sd ra, 0(sp)
+    sq s0, 16(sp)
+    sq s1, 32(sp)
+    sq s2, 48(sp)
+    sq s3, 64(sp)
+    sq s4, 80(sp)
+    la s0, VCUR
+    lw t1, 4(s0)
+    blez t1, vd_out
+    addiu t1, t1, -1
+    sw t1, 4(s0)
+    # the colour the game leaves: its last colour command this frame, else the current one
+    li t0, CF_RGB
+    lw s1, 0(t0)
+    lw s2, 4(t0)
+    lw s3, 8(t0)
+    li t0, CF_IDX
+    lw t1, 0(t0)
+    li t2, CF_BUF
+    move t3, zero
+scan:
+    slt t4, t3, t1
+    beq t4, zero, scanned
+    sll t5, t3, 1
+    addu t5, t5, t2
+    lh t6, 0(t5)
+    addiu t7, zero, 3
+    bne t6, t7, sc_len
+    nop
+    lh s1, 2(t5)
+    lh s2, 4(t5)
+    lh s3, 6(t5)
+sc_len:
+    addiu t7, zero, 1
+    beq t6, t7, l5
+    addiu t7, zero, 2
+    beq t6, t7, l2
+    addiu t7, zero, 3
+    beq t6, t7, l4
+    addiu t7, zero, 4
+    beq t6, t7, l3
+    nop
+    b scanned
+    nop
+l5:
+    b scan
+    addiu t3, t3, 5
+l4:
+    b scan
+    addiu t3, t3, 4
+l3:
+    b scan
+    addiu t3, t3, 3
+l2:
+    b scan
+    addiu t3, t3, 2
+scanned:
+    li t0, CF_SPACE
+    lw s4, 0(t0)
+    lw t1, 4(t0)
+    sw t1, 8(sp)
+    move a0, zero
+    move a1, zero
+    jal CfSetColor
+    move a2, zero
+    addiu a0, zero, 24
+    jal CfSetSpace
+    addiu a1, zero, 24
+    lw a0, 0(s0)
+    lw a1, 8(s0)
+    addiu a1, a1, 2
+    lw a2, 12(s0)
+    addiu a2, a2, 2
+    jal CfDrawString
+    addiu a3, zero, 0x7ffe
+    addiu a0, zero, 255
+    addiu a1, zero, 255
+    jal CfSetColor
+    addiu a2, zero, 255
+    lw a0, 0(s0)
+    lw a1, 8(s0)
+    lw a2, 12(s0)
+    jal CfDrawString
+    addiu a3, zero, 0x7ffe
+    move a0, s1
+    move a1, s2
+    jal CfSetColor
+    move a2, s3
+    move a0, s4
+    jal CfSetSpace
+    lw a1, 8(sp)
+vd_out:
+    ld ra, 0(sp)
+    lq s0, 16(sp)
+    lq s1, 32(sp)
+    lq s2, 48(sp)
+    lq s3, 64(sp)
+    lq s4, 80(sp)
+    j CfUpdate
+    addiu sp, sp, 96
+    .align 4
+VCUR:
+    .word 0, 0, 0, 0
 """
+
+
+def voices():
+    """script/voices_dy.json -> {n: (text, seconds, y)} (n = the DY_nn sound)."""
+    if not os.path.exists(VOICES):
+        return {}
+    d = json.load(open(VOICES, encoding="utf-8"))
+    out = {}
+    for k, v in d.items():
+        if k.startswith("_"):
+            continue
+        text, secs = v[0], v[1]
+        assert all(0x20 <= ord(c) < 0x7F for c in text) and len(text) <= 50, text
+        out[int(k)] = (text, secs, d.get("_y", 380))
+    return out
 
 
 def build_blob(caps):
     sym = imgarc.symbols()
     ext = {k: sym[k][0] for k in ("strFileOpen", "sceMpegGetPicture")}
     ext.update(DY_EXT)
+    ext.update(V_EXT)
     fonts = {st: font(st) for st in STYLES}
     order = list(STYLES)
-    code, labels = mipsasm.assemble(ASM, ORG, dict(ext, TABLE=0, GLYPHS=0, COLORS=0), ee=True)
+    code, labels = mipsasm.assemble(ASM, ORG, dict(ext, TABLE=0, GLYPHS=0, COLORS=0, VTAB=0), ee=True)
     pos = ORG + ((len(code) + 15) & ~15)
     layout_ = {}
     layout_["COLORS"] = pos
@@ -389,6 +544,14 @@ def build_blob(caps):
         rec += struct.pack("<4H", 0xFFFF, 0, 0, 0)
         lists[name] = (pos, bytes(rec))
         pos += (len(rec) + 15) & ~15
+    vo = voices()
+    layout_["VTAB"] = pos
+    pos += 16 * 50
+    vstr = {}
+    for n, (text, _s, _y) in sorted(vo.items()):
+        vstr[n] = pos
+        pos += len(text) + 1
+    pos = (pos + 15) & ~15
     end = pos
     if end > STACK_LOW:
         raise SystemExit("caption block too big: ends at %x, stack starts %x" % (end, STACK_LOW))
@@ -407,6 +570,10 @@ def build_blob(caps):
         k, w, h, lay = key(name)
         struct.pack_into("<IIHHI", blob, layout_["TABLE"] - ORG + 16 * n, k, p, w, h, lay)
         blob[p - ORG:p - ORG + len(rec)] = rec
+    for n, (text, secs, y) in vo.items():
+        x = (640 - 12 * len(text)) // 2
+        struct.pack_into("<4I", blob, layout_["VTAB"] - ORG + 16 * n, vstr[n], int(round(secs * VFPS)), x, y)
+        blob[vstr[n] - ORG:vstr[n] - ORG + len(text)] = text.encode("ascii")
     return bytes(blob), labels, fonts
 
 
@@ -417,7 +584,8 @@ def apply(elf, log=print):
     blob, labels, _ = build_blob(caps)
     e = bytearray(elf)
     off = imgarc.ELF_OFF - 0x100000
-    for addr, callee, label in (HOOK_OPEN, HOOK_PIC):
+    hooks = [HOOK_OPEN, HOOK_PIC] + ([(CFU_HOOK, "CfUpdate", "VDRAW")] if voices() else [])
+    for addr, callee, label in hooks:
         want = 0x0C000000 | (imgarc.symbols()[callee][0] >> 2) & 0x3FFFFFF
         have = struct.unpack_from("<I", e, addr + off)[0]
         assert have == want, "%x: %08x" % (addr, have)
@@ -442,11 +610,16 @@ def apply(elf, log=print):
 def apply_dy(ol, log=print):
     """OL_DY.BIN with IPU_IpuPlay's hook pointing at CAP_IPU (only when there are DY captions)."""
     caps = load()
-    if not any(k.startswith("DY") for k in caps):
+    if not any(k.startswith("DY") for k in caps) and not voices():
         return ol
     _blob, labels, _ = build_blob(caps)
     o = bytearray(ol)
     assert o[:4] == b"MWo3"
+    if voices():
+        at = SND_HOOK - DY_BASE
+        assert struct.unpack_from("<2I", o, at) == SND_WORDS, "DY_PLAY_SOUND changed"
+        struct.pack_into("<2I", o, at, 0x08000000 | (labels["VSND"] >> 2) & 0x3FFFFFF, 0)
+        log("voice subtitles: %d lines (hooks DY_PLAY_SOUND, CfUpdate)" % len(voices()))
     at = DY_HOOK - DY_BASE
     have = struct.unpack_from("<I", o, at)[0]
     assert have == 0x0C000000 | (DY_EXT["DY_AFTER"] >> 2), "%x: %08x" % (DY_HOOK, have)

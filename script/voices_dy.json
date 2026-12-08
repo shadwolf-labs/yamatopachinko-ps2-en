@@ -1,0 +1,5 @@
+{
+  "_note": "Dai Yamato machine voice subtitles (tools/moviecap.py VSND/VDRAW): sound number (DY_nn in SOUND_DY) -> [English, seconds shown]. ASCII only, at most 50 characters. _y = screen line.",
+  "_y": 380,
+  "22": ["TEST: Got it!", 3.0]
+}
