@@ -25,7 +25,7 @@ study modes, and a Ranking mode where you challenge rival players in pachinko pa
 - The machines' own screens: the Dai Yamato narration and jitan / kakuhen cards, the Lucky Bell speech bubbles
 - English captions on the Dai Yamato movie and the ending credits, and on the Dai Yamato machine's screen
   videos: the opening narration, the story prologue and the twelve crew introductions
-- The Dai Yamato machine's voice lines during play, subtitled at the bottom of the screen
+- The Dai Yamato machine's voice lines during play, subtitled just under the machine's screen
 - Every other bit of Japanese on screen: the copyright lines, the machines' side plates, the parlor's sign, the
   Dai Yamato logo at the end of its movie
 - "Translation by shadwolf-labs" on the title screen
@@ -83,5 +83,6 @@ an unofficial fan project, not affiliated with the rights holders. Please own th
 ## Version history
 
 - **1.1** (2026-12-07): Dai Yamato voice subtitles; the last Japanese on screen translated (copyright
-  lines, cabinet side plates, parlor sign, movie logo, a few small labels).
+  lines, cabinet side plates, parlor sign, movie logo, a few small labels); fixed: the Lucky Bell machine
+  screen's speech bubbles were still shown in Japanese in 1.0.
 - **1.0** (2026-12-07): first release.

@@ -191,3 +191,31 @@ shows them squashed to ~0.65 height; the decode buffer holds 16x16 blocks row by
   v1.0 with Dai.Yamato.Fever.7.English.v1.0.xdelta (MD5 1344b226ad7847f961b5327e1f98efa7) + README.txt; downloaded
   back: identical, and it rebuilds the translated disc. Work continues on local branch main (master = old history).
 - Next: Dai Yamato machine voice subtitles (v1.1?); the user's review of names/wordings.
+
+## 2026-12-07 (6) - 1.1: voice subtitles, last Japanese, board blobs
+**Finished**
+- User: "proceed with the 1.1 ... There should be no untranslated japanese left" (decision 20).
+- Pictures: title copyright lines, cabinet side plates (DY FX/JX, LB FX/JX/MX/RX), Ohareido sign (parlour
+  close-up + town map), N/K tiles, "Next" button, Lucky Bell ribbons, study-mode leftovers; movie end captions
+  ("Dai Yamato" logo, copyright line); "Command %X" debug line.
+- Dai Yamato voice lines (script/voices_dy.json, 11 lines): shown as sprites of the game's own 2D system, just
+  under the machine screen, while spoken. Letters drawn into the one free corner of the play atlas (IMAGE
+  #036/#038, u 328-640, v 304-320); our Act task VACT shows the letters of the line due (decision 21).
+  Seen in PCSX2: a real spin sound mapped to "Here I go!" for the test (m32), shown during the reel spin, gone
+  after 2 s; the real list then rebuilt.
+- Found and fixed: the machines' boards are loaded from "blobs" (DYLMPIMG #241-245, LBLMPIMG #317-325,
+  LBLCDIMG #202: the pictures copied end to end), so edits of the plates (and 1.0's Lucky Bell speech
+  bubbles!) did not reach the screen. tools/picedit.py now writes each edit into every copy. Seen: DY plate
+  "Fever Dai Yamato FX" (m37), LB plate "Fever Lucky Bell FX" (m39).
+- Found and fixed: two spec files editing one picture overwrote each other (now stacked in file order).
+
+**Learned**: paint tests (fill a picture with a solid colour, boot, look) settle "which picture is drawn"
+quickly; most "empty" atlas areas are still read by some sprite list (NOTES.md).
+
+**Didn't work**: the game's own font during play (its texture is overwritten), drawing voice lines into the
+machine-screen video (no video during the reels), whole-line strips in the atlas (not enough free room).
+
+**Not seen in game (previews only, same mechanism as pictures seen)**: the Ohareido sign, N/K tiles, Next
+button, Lucky Bell ribbons/bubbles (the LCD events are rare), the OP2MOV end captions.
+
+**Next**: release v1.1 (work/release), user's OK to publish.
