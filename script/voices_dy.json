@@ -1,5 +1,16 @@
 {
-  "_note": "Dai Yamato machine voice subtitles (tools/moviecap.py VSND/VDRAW): sound number (DY_nn in SOUND_DY) -> [English, seconds shown]. ASCII only, at most 50 characters. _y = screen line.",
-  "_y": 380,
-  "22": ["TEST: Got it!", 3.0]
+  "_note": "Dai Yamato machine voice subtitles, drawn on the machine's screen (tools/moviecap.py VSND/VTICK/CAP_IPU): the clip's name in SOUND_DY.BIN (work/audio/SOUND_DY) -> [English, seconds shown, optional delay in seconds]. ASCII only. _y = top line in machine-screen pixels (320x240). Heard with Whisper large-v2/v3 + spectrograms; DY_43 (\"Three\") is inferred from the countdown DY_44-46.",
+  "_y": 196,
+  "DY_16_m": ["Yamato Cannon, fire!", 3.0],
+  "DY_22": ["It's mine!", 2.0],
+  "DY_34": ["Reach!", 2.0],
+  "DY_35": ["Here I go!", 2.0],
+  "DY_36": ["Battle stations!", 2.5],
+  "DY_37": ["Think you can beat me?", 2.5],
+  "DY_38": ["Let's settle this!", 2.0],
+  "DY_40_m": ["Yamato Cannon, fire!", 3.0, 4.4],
+  "DY_43": ["Three...", 2.0],
+  "DY_44": ["Two...", 2.0],
+  "DY_45": ["One...", 2.0],
+  "DY_46": ["Zero!", 2.0]
 }
