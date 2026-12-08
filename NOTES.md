@@ -84,6 +84,15 @@ of games 1-3's formats applies; their PS2 tools (tools/ps2, capture, run.py) and
 - Hook 3: $1AD356C in OL_DY.BIN (IPU_IpuPlay's `jal $100E68` after the decode) -> CAP_IPU (tools/moviecap.py
   apply_dy). Checked in PCSX2 2026-12-07: captures/m17 (idle demo), m18 (clips forced with poke 274a2c:NN).
 
+## Machine board blobs (checked in PCSX2 2026-12-07, m34-m37)
+- DYLMPIMG #241-245, LBLMPIMG #317-325 and one LBLCDIMG entry have no size in the table and are not compressed:
+  each is a machine's board pictures (unpacked, as stored) copied end to end, each followed by its 1 KB palette,
+  in the order of its load list (DzBgTexTblDY $18EC70: 16-byte entries flag, type, picture, address; type 7 =
+  the blob, picture gPData + 0xEE + 2 * setting, so FX = 242/244, JX = 243/245; type 3 = picture -> graphics
+  address, type 2 = palette -> palette address). The game loads the blob, not the separate pictures: editing a
+  picture alone changes nothing on screen (paint test m34-m36). tools/picedit.py writes every edit into each
+  exact copy in the archive's blobs too. DaiTexDY $191410 lists the board textures (TBP, CBP, w, h, 0, TBW).
+
 ## Dai Yamato machine voices (subtitled in 1.1, script/voices_dy.json)
 - DY_PLAY_SOUND(n) (n < 50 plays, n >= 50 stops channel n - 50) -> LbSound_Play(chtab[n], n) -> aqVoicePlay2(voice
   n + 13): DyVoiceInfo entry n + 13, whose third word - 13 = the clip's place in SOUND_DY.BIN. So n is NOT the

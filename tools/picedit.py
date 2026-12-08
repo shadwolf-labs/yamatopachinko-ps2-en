@@ -70,11 +70,13 @@ class Picture:
         p = np.array([(r, g, b, min(255, a * 2)) for r, g, b, a in self.pal], np.uint8)
         return Image.fromarray(p[self.px], "RGBA")
 
-    def packed(self):
+    def raw(self):
+        """the pixels as stored (before compression)."""
         raw = self.px.tobytes()
-        if self.swizzled:
-            raw = swz.swizzle8(raw, self.w, self.h)
-        return cpx.pack(raw)
+        return swz.swizzle8(raw, self.w, self.h) if self.swizzled else raw
+
+    def packed(self):
+        return cpx.pack(self.raw())
 
     # ------------------------------------------------------------ edits
     def fill(self, op):
@@ -220,9 +222,25 @@ def apply_all(elf, log=print):
         addr, table = tabs[arc]
         data = bytearray(open(local_path(arc), "rb").read())
         orig = bytes(data)
+        # machine board "blobs" (no size in the table, ~1 MB, uncompressed): a machine's board pictures copied
+        # end to end, loaded in one go instead of the pictures (DYLMPIMG #241-245, LBLMPIMG #317-325; NOTES.md)
+        blobs = [n for n, e in enumerate(table) if e[3] == 0 and e[2] > 65536 and
+                 orig[e[0] * 2048:e[0] * 2048 + 4] != cpx.MAGIC[:4]]
         for s in items:
             pic = Picture(arc, s["pic"], orig, table)
+            old = pic.raw()
             pic.apply(s["ops"])
+            new, copies = pic.raw(), 0
+            for n in blobs:
+                b0 = table[n][0] * 2048
+                b1 = b0 + table[n][2]
+                i = orig.find(old, b0, b1)
+                while i >= 0:
+                    data[i:i + len(new)] = new
+                    copies += 1
+                    i = orig.find(old, i + 1, b1)
+            if copies:
+                log("%s #%d: also in %d board blob(s)" % (arc, s["pic"], copies))
             blob = pic.packed()
             sec, cnt, size, w, h = table[s["pic"]]
             need = (len(blob) + 2047) // 2048
