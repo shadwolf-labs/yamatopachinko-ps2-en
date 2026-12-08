@@ -92,9 +92,20 @@ of games 1-3's formats applies; their PS2 tools (tools/ps2, capture, run.py) and
   DY_37 私に勝てるかな?, DY_38 勝負!, DY_43-46 countdown (3) 2 1 ゼロ!, DY_16_m 大ヤマト砲、発射! (start),
   DY_40_m 大ヤマト砲、発射! (~4.6 s in; maybe 行くぜ! at the start, too unclear). DY_39_m is a song. Others: effects/music.
 - Our hooks: OL_DY.BIN $1ADB270 -> j VSND (remembers the line, also counts every call + last n at VLAST: handy
-  with run.py watch); main loop $125EDC jal CfUpdate -> VTICK (counts the line's frames); CAP_IPU draws the line
-  (caption list key 0x50000000|n) into each decoded machine-screen frame. Checked in PCSX2 2026-12-07 (m23:
-  forced line, m25: every sound of 45 spins logged).
+  with run.py watch; makes our task VACT with Act_SetBottom(VACT, 8) when its heartbeat VHEART is stale); main
+  loop $125EDC jal CfUpdate -> VTICK (frame counter VTICKN, counts the line's frames down). VACT (an Act task like
+  Act_InfoWnd: Act_SetPtn, act[9] = sprite +0/+4/+8 = 0,0,0x7fed, act[0xc] = sprite list, flags |= 0x12) turns
+  on the letter sprites of the line due in our list VLIST (VLN = line number per entry) each frame.
+- The machine screen can't carry them: during the reels it is pure sprites (DyMoviePrev = 0x100, no video
+  decode), so drawing into video frames (CAP_IPU) only works during clips.
+- Play-screen atlas IMAGE #036 / #038 (640x320, index 0 = transparent, texture register 0; same layout, ball
+  colour differs). Almost every "empty" area is still read by some window's sprite list (Ranking view, Sonota,
+  SaveCant, Ooatari ... at v 160-192 and 288-320: their empty pixels draw nothing, ours would show). The one
+  corner no sprite list of the program, OL_DY or OL_LB reads: u 328-640, v 304-320; it holds our letters
+  (DejaVu Sans Bold 13, edge to edge; script/pictures/voice_strips.json from `moviecap.py --strips`).
+- Sprite-list entry (44 bytes): 0, texture register, u, v, w, h, x/y (16 bit each, 640x448 screen), priority,
+  2 words, shown (word 10); list ends with -1. Checked in PCSX2 2026-12-07 (m30, m32: line shown during the
+  reel spin, under the machine screen, gone after its time).
 - The game font can't be used during play: its texture is at graphics address 0 (CfTex TBP 0, PSMT4 384x704,
   CLUT $29FC), which the play screen draws over (text comes out as white bars).
 - Old notes: Played from the DY overlay: DY_PLAY_SOUND $1ADB270,

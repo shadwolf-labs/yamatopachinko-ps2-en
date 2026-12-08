@@ -141,6 +141,9 @@ class Picture:
         font = ImageFont.truetype(FONTS[op.get("font", "bold")], op.get("size", 16))
         ow = op.get("ow", 1 if "outline" in op else 0)
         l, t, r, b = font.getbbox(op["text"])
+        if "vref" in op:           # height from a reference string: letters drawn one by one share a baseline
+            _l, t2, _r, b2 = font.getbbox(op["vref"])
+            t, b = min(t, t2), max(b, b2)
         tw, th = r - l + 2 * ow, b - t + 2 * ow
         scale = 4
         big = Image.new("L", (tw * scale, th * scale), 0)
@@ -205,8 +208,13 @@ def apply_all(elf, log=print):
     elf = bytearray(elf)
     tabs = imgarc.tables(bytes(elf))
     by_arc = {}
-    for s in specs():
-        by_arc.setdefault(s["arc"], []).append(s)
+    for s in specs():                 # several spec files may edit one picture: their ops run in file order
+        pics = by_arc.setdefault(s["arc"], {})
+        if s["pic"] in pics:
+            pics[s["pic"]] = dict(pics[s["pic"]], ops=pics[s["pic"]]["ops"] + s["ops"])
+        else:
+            pics[s["pic"]] = s
+    by_arc = {arc: list(pics.values()) for arc, pics in by_arc.items()}
     out = {}
     for arc, items in by_arc.items():
         addr, table = tabs[arc]

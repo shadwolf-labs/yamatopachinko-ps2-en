@@ -60,11 +60,16 @@ DY_EXT = {"DY_CLIP": 0x274A30,     # DyMoviePrev: the clip playing
           "DY_FRAME": 0x1F58F54,   # IPU_IpuPlay's frame counter (0 at the clip's start)
           "DY_BUF": 0x275300,      # IPUcscBuff: RGB32 16x16 macroblocks, row by row (raster order)
           "DY_AFTER": 0x100E68}
-# Dai Yamato machine voice subtitles (script/voices_dy.json), drawn on the machine's own screen: DY_PLAY_SOUND
-# (n -> DY_SOUNDS) is hooked at its entry in OL_DY.BIN (VSND remembers the line), the main loop's
-# `jal CfUpdate` counts its frames (VTICK), and CAP_IPU draws it into every decoded machine-screen frame while it
-# is due (a caption list "Vnn" keyed 0x50000000|n). The game's own font can't be used during play: its texture
-# sits at the start of graphics memory, which the play screen draws over.
+# Dai Yamato machine voice subtitles (script/voices_dy.json) on the play screen, as a sprite of the game's own 2D
+# system: the letters the lines need are drawn into the one free corner of the play-screen atlas (IMAGE #036 and
+# #038, texture register 0; u 328-640, v 304-320: no sprite list of the program or the machine overlays reads it),
+# written to script/pictures/voice_strips.json by `moviecap.py --strips`; each line is a run of letter sprites in
+# our sprite list VLIST (VLN: its line number per entry), and our task VACT (made with Act_SetBottom in group 8,
+# the play HUD's group, like the game's own windows) shows the entries of the line due.
+# DY_PLAY_SOUND (n -> DY_SOUNDS) is hooked at its entry in OL_DY.BIN (VSND remembers the line and makes the task
+# when it is not running), the main loop's `jal CfUpdate` counts frames (VTICK). Neither the game's font (its
+# texture sits where the play screen draws) nor the machine screen (the reels are sprites, no video) can show
+# them.
 VOICES = os.path.join(ROOT, "script", "voices_dy.json")
 VFPS = 60                    # main-loop frames a second
 # DY_PLAY_SOUND's number n -> the clip's own name in SOUND_DY.BIN (n plays DyVoiceInfo $185330 entry n + 13,
@@ -76,7 +81,15 @@ DY_SOUNDS = ("DY_03 DY_04 DY_05 DY_06 DY_07 DY_08 DY_09 DY_12 DY_13 DY_14 DY_15 
 SND_HOOK = 0x1ADB270         # DY_PLAY_SOUND: addiu sp, sp, -0x30 / sd ra, 0x20(sp)
 SND_WORDS = (0x27BDFFD0, 0xFFBF0020)
 CFU_HOOK = 0x125EDC          # jal CfUpdate in the main loop
-V_EXT = {"SND_BACK": 0x1ADB278, "CfUpdate": 0x178490}
+V_EXT = {"SND_BACK": 0x1ADB278, "CfUpdate": 0x178490, "Act_SetBottom": 0x1375F0, "Act_SetPtn": 0x1379D0}
+V_GROUP = 8
+V_ATLAS = (36, 38)                      # play-screen atlases (same layout); 640x320, index 0 = transparent
+V_FONT = (328, 304, 640)                # free atlas corner for the letters: x0, y, x1 (16 rows high)
+V_H = 16
+V_PAD = 5                               # dark margin at both ends of a line
+V_SIZE = 13
+V_Y = 356                               # screen line (640x448), above the reach window (384)
+STRIPS = os.path.join(ROOT, "script", "pictures", "voice_strips.json")
 DYMOV = os.path.join(ROOT, "work", "dymov")   # NN_f.ipu: the clips as plain .ipu files (previews only)
 
 
@@ -172,8 +185,6 @@ def load():
             for k, v in json.load(f).items():
                 if not k.startswith("_"):
                     out.setdefault(k, []).extend(v)
-    for n, (text, _secs, y, _delay) in voices().items():      # voice lines: shown whole while due
-        out["V%02d" % n] = [[0, 999, text, {"y": y, "box": True, "block": True}]]
     return out
 
 
@@ -219,18 +230,6 @@ CAP_IPU:
     li t0, DY_BUF
     jal DRAW
     lw a2, 0(t0)
-    la t0, VCUR
-    lw t1, 4(t0)
-    blez t1, ipu_out
-    lw t2, 12(t0)
-    slt t2, t2, t1
-    bne t2, zero, ipu_out
-    lw a0, 0(t0)
-    move a1, zero
-    li t0, DY_BUF
-    jal DRAW
-    lw a2, 0(t0)
-ipu_out:
     lw ra, 0(sp)
     addiu sp, sp, 16
     move a0, zero
@@ -383,6 +382,9 @@ CUR:
     .word 0, 0
 
 VSND:
+    addiu sp, sp, -32
+    sd ra, 0(sp)
+    sd a0, 8(sp)
     la t0, VLAST
     lw t1, 0(t0)
     addiu t1, t1, 1
@@ -404,12 +406,35 @@ VSND:
     sw t4, 8(t2)
     lw t4, 12(t1)
     sw t4, 12(t2)
+    # our task ran in the last few frames? if not, make it
+    la t0, VTICKN
+    lw t1, 0(t0)
+    la t2, VHEART
+    lw t3, 0(t2)
+    subu t1, t1, t3
+    sltiu t1, t1, 3
+    bne t1, zero, vs_go
+    nop
+    la a0, VACT
+    jal Act_SetBottom
+    addiu a1, zero, V_GROUP
+    la t0, VTICKN
+    lw t1, 0(t0)
+    la t2, VHEART
+    sw t1, 0(t2)
 vs_go:
+    ld a0, 8(sp)
+    ld ra, 0(sp)
+    addiu sp, sp, 32
     addiu sp, sp, -0x30
     j SND_BACK
     sd ra, 0x20(sp)
 
 VTICK:
+    la t0, VTICKN
+    lw t1, 0(t0)
+    addiu t1, t1, 1
+    sw t1, 0(t0)
     la t0, VCUR
     lw t1, 4(t0)
     blez t1, vt_out
@@ -418,17 +443,80 @@ VTICK:
 vt_out:
     j CfUpdate
     nop
+
+VACT:
+    addiu sp, sp, -32
+    sd ra, 0(sp)
+    sd s0, 8(sp)
+    move s0, a0
+    lw t0, 0x6c(s0)
+    bne t0, zero, va_run
+    nop
+    la a1, VLIST
+    jal Act_SetPtn
+    move a0, s0
+    lw t0, 0x24(s0)
+    sw zero, 0(t0)
+    sw zero, 4(t0)
+    addiu t1, zero, 0x7fed
+    sw t1, 8(t0)
+    la t1, VLIST
+    sw t1, 0x30(s0)
+    lw t1, 0(s0)
+    ori t1, t1, 0x12
+    sw t1, 0(s0)
+    sw zero, 0x70(s0)
+    addiu t1, zero, 1
+    sw t1, 0x6c(s0)
+va_run:
+    la t0, VTICKN
+    lw t1, 0(t0)
+    la t2, VHEART
+    sw t1, 0(t2)
+    # the strip due: VCUR frames left > 0 and <= frames shown -> its strip number, else none
+    la t0, VCUR
+    addiu t5, zero, -1
+    lw t1, 4(t0)
+    blez t1, va_set
+    lw t2, 12(t0)
+    slt t2, t2, t1
+    bne t2, zero, va_set
+    nop
+    lw t5, 8(t0)
+va_set:
+    la t3, VLIST
+    la t4, VLN
+    addiu t7, zero, -1
+va_loop:
+    lw t6, 0(t3)
+    beq t6, t7, va_out
+    lbu t8, 0(t4)
+    xor t8, t8, t5
+    sltiu t8, t8, 1
+    sw t8, 40(t3)
+    addiu t3, t3, 44
+    b va_loop
+    addiu t4, t4, 1
+va_out:
+    ld ra, 0(sp)
+    ld s0, 8(sp)
+    jr ra
+    addiu sp, sp, 32
+
     .align 4
 VCUR:
     .word 0, 0, 0, 0
 VLAST:
     .word 0, 0
+VTICKN:
+    .word 0
+VHEART:
+    .word 0x80000000
 """
 
 
 def voices():
-    """script/voices_dy.json {"DY_nn": [...]} -> {n: (text, seconds, y, delay)} (n = DY_PLAY_SOUND's number);
-    y in machine-screen pixels."""
+    """script/voices_dy.json {"DY_nn": [...]} -> {n: (text, seconds, delay)} (n = DY_PLAY_SOUND's number)."""
     if not os.path.exists(VOICES):
         return {}
     d = json.load(open(VOICES, encoding="utf-8"))
@@ -438,8 +526,61 @@ def voices():
             continue
         text, secs = v[0], v[1]
         assert all(0x20 <= ord(c) < 0x7F for c in text), text
-        out[DY_SOUNDS.index(k)] = (text, secs, d.get("_y", 200), v[2] if len(v) > 2 else 0)
+        out[DY_SOUNDS.index(k)] = (text, secs, v[2] if len(v) > 2 else 0)
     return out
+
+
+def _vfont():
+    return ImageFont.truetype(os.path.join(HERE, "from_ps1", "fonts", "DejaVuSans-Bold.ttf"), V_SIZE)
+
+
+def voice_texts():
+    out = []
+    for text, *_r in voices().values():
+        if text not in out:
+            out.append(text)
+    return out
+
+
+def voice_glyphs():
+    """-> {letter: (u, w)}: the letters of all lines (and "|" = a line's dark end margin) side by side in the
+    free corner, edge to edge (as the game packs its own digits)."""
+    f = _vfont()
+    chars = sorted(set("".join(voice_texts())) - {" "}) + [" ", "|"]
+    out, x = {}, V_FONT[0]
+    for c in chars:
+        w = V_PAD if c == "|" else max(1, int(round(f.getlength(c))))
+        out[c] = (x, w)
+        x += w
+    if x > V_FONT[2]:
+        raise SystemExit("voice letters don't fit in the atlas corner (%d > %d)" % (x, V_FONT[2]))
+    return out
+
+
+def voice_runs():
+    """-> [(line number, u, w, x)]: every letter sprite of every line, x on the 640-wide screen (centred)."""
+    g = voice_glyphs()
+    out = []
+    for n, t in enumerate(voice_texts()):
+        cs = "|" + t + "|"
+        x = (640 - sum(g[c][1] for c in cs)) // 2
+        for c in cs:
+            out.append((n, g[c][0], g[c][1], x))
+            x += g[c][1]
+    return out
+
+
+def strips_spec():
+    """script/pictures/voice_strips.json: the letters drawn into both atlases (white on a dark box)."""
+    ops = []
+    for c, (u, w) in voice_glyphs().items():
+        ops.append({"fill": [u, V_FONT[1], u + w, V_FONT[1] + V_H],
+                    "color": [16, 16, 32]})
+        if c.strip() and c != "|":
+            ops.append({"text": c, "box": [u, V_FONT[1], u + w, V_FONT[1] + V_H], "size": V_SIZE,
+                        "color": [250, 250, 250], "align": "center", "vref": "Ay|", "squeeze": False})
+    return [{"arc": "IMAGE.BIN", "pic": n, "note": "letters for the Dai Yamato machine's voice subtitles "
+             "(tools/moviecap.py --strips; do not edit by hand)", "ops": ops} for n in V_ATLAS]
 
 
 def build_blob(caps):
@@ -447,9 +588,10 @@ def build_blob(caps):
     ext = {k: sym[k][0] for k in ("strFileOpen", "sceMpegGetPicture")}
     ext.update(DY_EXT)
     ext.update(V_EXT)
+    ext["V_GROUP"] = V_GROUP
     fonts = {st: font(st) for st in STYLES}
     order = list(STYLES)
-    code, labels = mipsasm.assemble(ASM, ORG, dict(ext, TABLE=0, GLYPHS=0, COLORS=0, VTAB=0), ee=True)
+    code, labels = mipsasm.assemble(ASM, ORG, dict(ext, TABLE=0, GLYPHS=0, COLORS=0, VTAB=0, VLIST=0, VLN=0, V_GROUP=V_GROUP), ee=True)
     pos = ORG + ((len(code) + 15) & ~15)
     layout_ = {}
     layout_["COLORS"] = pos
@@ -484,6 +626,11 @@ def build_blob(caps):
     vo = voices()
     layout_["VTAB"] = pos
     pos += 16 * 50
+    runs = voice_runs() if vo else []
+    layout_["VLIST"] = pos
+    pos += 44 * (len(runs) + 1)
+    layout_["VLN"] = pos
+    pos += (len(runs) + 3) & ~3
     pos = (pos + 15) & ~15
     end = pos
     if end > STACK_LOW:
@@ -503,10 +650,18 @@ def build_blob(caps):
         k, w, h, lay = key(name)
         struct.pack_into("<IIHHI", blob, layout_["TABLE"] - ORG + 16 * n, k, p, w, h, lay)
         blob[p - ORG:p - ORG + len(rec)] = rec
-    for n, (text, secs, y, delay) in vo.items():
-        # VTAB / VCUR: caption key, frames left (delay + shown), 0, frames shown (drawn while left <= this)
-        struct.pack_into("<4I", blob, layout_["VTAB"] - ORG + 16 * n, 0x50000000 | n,
-                         int(round((delay + secs) * VFPS)), 0, int(round(secs * VFPS)))
+    texts = voice_texts() if vo else []
+    for n, (text, secs, delay) in vo.items():
+        # VTAB / VCUR: 1, frames left (delay + shown), strip number, frames shown (shown while left <= this)
+        struct.pack_into("<4I", blob, layout_["VTAB"] - ORG + 16 * n, 1,
+                         int(round((delay + secs) * VFPS)), texts.index(text), int(round(secs * VFPS)))
+    for k, (line, u, w, x) in enumerate(runs):
+        # the game's sprite-list entry (44 bytes): 0, texture register, u, v, w, h, x, y (16 bit), priority, ..,
+        # shown (word 10)
+        struct.pack_into("<6IhhI", blob, layout_["VLIST"] - ORG + 44 * k, 0, 0, u, V_FONT[1], w, V_H, x, V_Y, 10)
+        blob[layout_["VLN"] - ORG + k] = line
+    if runs:
+        struct.pack_into("<i", blob, layout_["VLIST"] - ORG + 44 * len(runs), -1)
     return bytes(blob), labels, fonts
 
 
@@ -514,6 +669,9 @@ def apply(elf, log=print):
     caps = load()
     if not caps:
         return elf
+    if voices():
+        cur = json.load(open(STRIPS, encoding="utf-8")) if os.path.exists(STRIPS) else None
+        assert cur == strips_spec(), "run: python -X utf8 tools/moviecap.py --strips (then rebuild)"
     blob, labels, _ = build_blob(caps)
     e = bytearray(elf)
     off = imgarc.ELF_OFF - 0x100000
@@ -608,7 +766,11 @@ def preview(outdir, only=()):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 2 and sys.argv[1] == "--preview":
+    if len(sys.argv) > 1 and sys.argv[1] == "--strips":
+        with open(STRIPS, "w", encoding="utf-8") as f:
+            f.write("[\n" + ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in strips_spec()) + "\n]\n")
+        print(STRIPS)
+    elif len(sys.argv) > 2 and sys.argv[1] == "--preview":
         preview(sys.argv[2], sys.argv[3:])
     else:
         print(__doc__)
